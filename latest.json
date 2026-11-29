@@ -1,24 +1,24 @@
 {
-  "version": "1.6.4",
-  "tag": "v1.6.4",
+  "version": "1.7.0",
+  "tag": "v1.7.0",
   "repo": "AgenticPunk/bot-team-release",
-  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.6.4",
-  "builtAt": "2026-11-29T03:51:16Z",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.7.0",
+  "builtAt": "2026-11-29T06:29:08Z",
   "platform": "darwin",
   "arch": "arm64",
-  "sourceCommit": "b43bd93a9b66",
+  "sourceCommit": "a6b34c6b04b3",
   "sourceDirty": false,
-  "releaseNotes": "bot-team v1.6.4\n\nBuilt for macOS arm64.\n\nArtifacts:\n- `bot-team-cli-1.6.4-darwin-arm64.tar.gz` — standalone CLI bundle\n- `bot-team-app-1.6.4-darwin-arm64.zip` — Electron desktop app\n- `SHA256SUMS` — checksums\n\nInstall:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "releaseNotes": "bot-team v1.7.0\n\nBuilt for macOS arm64.\n\nArtifacts:\n- `bot-team-cli-1.7.0-darwin-arm64.tar.gz` — standalone CLI bundle\n- `bot-team-app-1.7.0-darwin-arm64.zip` — Electron desktop app\n- `SHA256SUMS` — checksums\n\nInstall:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
   "artifacts": [
     {
-      "name": "bot-team-cli-1.6.4-darwin-arm64.tar.gz",
-      "sha256": "9b06339eb0f5d5ccfa18f81c34369cb854fed88d08ce385949771ba8e2a6fdfd",
-      "size": 1324176
+      "name": "bot-team-cli-1.7.0-darwin-arm64.tar.gz",
+      "sha256": "9770bedabca27692b3cafc53bd7fca9d9127027358fbd7a41d116f3b02f70d63",
+      "size": 1325094
     },
     {
-      "name": "bot-team-app-1.6.4-darwin-arm64.zip",
-      "sha256": "0bda9824de9cef1fd0e5302eeb99eb7c38cd52049b0165ab319342ee70ab28aa",
-      "size": 103009265
+      "name": "bot-team-app-1.7.0-darwin-arm64.zip",
+      "sha256": "3b432c074b6fb6edc0e61010b3498c3191e7b7a5eeb22d5fd8b3df74ec83c108",
+      "size": 103010735
     }
   ]
 }
