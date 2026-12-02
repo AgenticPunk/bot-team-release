@@ -1,0 +1,24 @@
+{
+  "version": "1.8.2",
+  "tag": "v1.8.2",
+  "repo": "AgenticPunk/bot-team-release",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.8.2",
+  "builtAt": "2026-12-02T15:05:47Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceCommit": "f26f00ce210e",
+  "sourceDirty": false,
+  "releaseNotes": "# bot-team v1.8.2\n\n`bot-team v1.8.2` ships **9 verified commits** since `v1.8.1` (`8e83801..5ad0b1d` · `#F-1107`, `#F-1108`, `#F-1109`, `#F-1111`), delivering `40.7×` O(1) Markdown mention rendering, `44.4×` WeakMap Feed card & attachment indexing, `-100%` background `MobileShell` polling, and an 8-part Mobile Feeds & Issue Attachments cold-boot/wake sync overhaul while keeping the Tier-1 `AgentDaemon` closure 100% frozen (`daemonOutdated: false`).\n\n## Highlights\n\n### 40.7× Faster O(1) Markdown Mentions (`#F-1107` · `IDEA-140`)\n- **Ref-Stable O(1) Mention Selectors**: Replaced global collection subscriptions inside inline Markdown `@agent`, `BOT-id`, report, and doc mentions with O(1) ref-stable selectors, eliminating cascading React 19 re-renders on unrelated store updates (verified by an 11-run alternating A/B benchmark).\n\n### 44.4× Faster WeakMap Feed Card & Attachment Lookups (`#F-1108` · `IDEA-137`)\n- **O(1) WeakMap Indexing**: Added WeakMap-cached lookup indexes and memoized projections across Feed cards, attachments, and `feed-subworkspace-card`, cutting per-render lookup overhead by `44.4×`.\n\n### Zero Background MobileShell Polling (`#F-1109` · `IDEA-141`)\n- **-100% Idle/Hidden Mobile Polling**: Gated `MobileShell` `repo.status` polling when backgrounded or inactive, isolated feed subscriptions to mounted views, and conditionally mounted closed mobile sheets.\n\n### 8-Fix Mobile Feeds & Issue Attachments Sync Overhaul (`#F-1111`)\n- **Zero Cold-Boot / Wake RPC Storms**: Eliminated duplicate mobile Feeds cold-boot & wake RPC bursts, deduplicated `hello` feed snapshots via `WeakSet` while preserving proxy `emitFeeds`, and batch-hydrated issue attachments.\n- **Compressed & Slimmed Wire Payloads**: Enabled gzip compression on LAN SSE streams, slimmed retired-agent snapshots on the wire, optimized `FeedService` `allWorkspaces` aggregation, lazy-loaded `RemoteWorkspaceSheet`, extended open-stream SSE budgets, and restored automatic boot refresh signatures.\n\n---\n\n## Artifacts & Install\n\n- `bot-team-cli-1.8.2-darwin-arm64.tar.gz` — standalone CLI bundle (`sha256: 806636bae476b807f44847709ea4ecfbf5d6dd234ea46504d9a344fba8caff51`)\n- `bot-team-app-1.8.2-darwin-arm64.zip` — Electron desktop app (`sha256: 8cd25975b4fb9355d536ecc689543a9bb08c30e26704f1ebf2b8bd5b3447b640`)\n- `latest.json` — release manifest (`sourceCommit: f26f00ce210e`, `sourceDirty: false`)\n- `SHA256SUMS` — SHA-256 checksums\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "artifacts": [
+    {
+      "name": "bot-team-cli-1.8.2-darwin-arm64.tar.gz",
+      "sha256": "806636bae476b807f44847709ea4ecfbf5d6dd234ea46504d9a344fba8caff51",
+      "size": 1553737
+    },
+    {
+      "name": "bot-team-app-1.8.2-darwin-arm64.zip",
+      "sha256": "8cd25975b4fb9355d536ecc689543a9bb08c30e26704f1ebf2b8bd5b3447b640",
+      "size": 103439476
+    }
+  ]
+}
