@@ -1,0 +1,24 @@
+{
+  "version": "1.8.1",
+  "tag": "v1.8.1",
+  "repo": "AgenticPunk/bot-team-release",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.8.1",
+  "builtAt": "2026-12-02T08:14:34Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceCommit": "8e83801ef413",
+  "sourceDirty": false,
+  "releaseNotes": "# bot-team v1.8.1\n\n`bot-team v1.8.1` ships **70 verified commits** since `v1.8.0` (`#F-1010`–`#F-1084`), delivering Ideas Auto-Pilot, end-to-end exact-once mutation & SSE replay resilience, orders-of-magnitude Core/PStack/Feeds/Sub-Workspace runtime speedups, Live System Prompt inspection, and monochrome Desktop & Mobile UX refinements while keeping the Tier-1 `AgentDaemon` closure 100% frozen (`daemonOutdated: false`).\n\n## Highlights\n\n### Ideas Auto-Pilot & Instant Idea Swipes (`#F-1063`, `#F-1084`)\n- **24-Hour Ideas Auto-Pilot**: Configurable 24h Auto-Pilot budget, atomic quota accounting, automatic evaluator dispatch, CLI controls, and monochrome Desktop & Mobile toggles with bilingual EN/ZH support.\n- **75× Faster Idea Swipes**: Off-critical-path `ideas.decide` (`3.05ms` p50), stat-cached store reads, and on-demand `ideas.get` UI demo hydration (`10.7×` smaller snapshots).\n\n### Exact-Once Delivery, SSE Replay & Remote Resilience\n- **End-to-End Idempotency (`clientRequestId`)**: Tier-2 `CoreServer` exact-once idempotency ledger and single-flight deduplication across `agent.send`, `agent.queue.add`, and `FeedService` mutations.\n- **Bounded SSE Event Replay**: Replay ring buffer across `MobileWebServer` and `CloudConnector` with automatic client `event:resume` cursor recovery.\n- **Timeout & Session-Switch Safety**: Explicit `fetchWithTimeout` budgets, `sessionGen` `AbortController` cancellation, cross-realm timeout/abort classification in the mutation outbox, and full multi-question `agent.respond` `answers` forwarding.\n\n### Core, PStack, Feeds & Sub-Workspace Performance (`#F-1059`, `#F-1060`, `#F-1062`, `#F-1080`)\n- **Feeds Read Deltas (`2,700×` Smaller Wire Payloads)**: Paginated `FeedSnapshotDelta` updates eliminate full-document broadcasts on routine feed mutations.\n- **Proactive Tail-Cache (`550×` Faster Warm Snapshots)**: 2 MB `runs.jsonl` tail-cache and stat-gated proactive JSON snapshots (`<20 KB` wire payloads).\n- **91× Faster PStack Audits & Lifecycle Reuse**: Concurrent TTL/stat-cached PStack worktree & verification audits (`9–11ms` warm), PStack lifecycle profiles, and smart warm-squad reuse with automatic `brief.md` refresh.\n- **Lazy Sub-Workspace Hydration & Bounded Memory**: Stat-cached Sub-Workspace registries with on-demand `subworkspace.get` doc hydration, Tier-2 `AgentActivityRing` + 1-RPC `issue done`, single-write `issue.create` with `<1ms` fast issue classification, retired-first inactive-agent LRU memory bounds, sub-1ms `cloud.status`, stat-gated `repo.log` / `repo.status` LRU, decoupled Tier-1 daemon RPC replies, and `AppsDaemon` atomic start lock + safe orphan reaping.\n\n### Desktop & Mobile Monochrome UX (`#F-1061`, `#F-1066`, `#F-1074`)\n- **Live System Prompt Inspector**: Inspect composed role/mode/plugin/memory system prompts live via `agent.prompt` RPC and the monochrome Desktop inspector.\n- **Honest 4-Tier Feeds Triage & Inline Input**: Distinct `Needs input` vs internal `Blocked` status priority, Minimal Mode Tier-0 sorting, and shared inline `FeedPendingInputPanel` across Desktop & Mobile.\n- **Lightbox Filmstrip, Slash Sync & Sub-Workspace Cards**: Shared monochrome Lightbox thumbnail strip with smooth zoom/pan, cross-device `customSlashSnippets` sync (LWW + tombstones), Mobile Send-to-Feed queue & zero-flicker composer, ref-stable `useAgentLineage` zero-rerender hooks, and explicit-attachment Sub-Workspace cards with nested issue hierarchies.\n\n---\n\n## Artifacts & Install\n\n- `bot-team-cli-1.8.1-darwin-arm64.tar.gz` — standalone CLI bundle (`sha256: e3f3186cf59dce6fd4ee5a50fd8fd83680b5310c6459edd126e9c125aa588ee6`)\n- `bot-team-app-1.8.1-darwin-arm64.zip` — Electron desktop app (`sha256: e227c508e2fa75bea877fce3b7399111eaae3a104d0c3852135f4d39ac52043b`)\n- `latest.json` — release manifest (`sourceCommit: 8e83801ef413`, `sourceDirty: false`)\n- `SHA256SUMS` — SHA-256 checksums\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "artifacts": [
+    {
+      "name": "bot-team-cli-1.8.1-darwin-arm64.tar.gz",
+      "sha256": "e3f3186cf59dce6fd4ee5a50fd8fd83680b5310c6459edd126e9c125aa588ee6",
+      "size": 1549277
+    },
+    {
+      "name": "bot-team-app-1.8.1-darwin-arm64.zip",
+      "sha256": "e227c508e2fa75bea877fce3b7399111eaae3a104d0c3852135f4d39ac52043b",
+      "size": 103421796
+    }
+  ]
+}
