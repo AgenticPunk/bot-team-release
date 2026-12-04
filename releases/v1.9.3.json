@@ -1,0 +1,24 @@
+{
+  "version": "1.9.3",
+  "tag": "v1.9.3",
+  "repo": "AgenticPunk/bot-team-release",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.9.3",
+  "builtAt": "2026-12-04T06:33:17Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceCommit": "132776bab453",
+  "sourceDirty": false,
+  "releaseNotes": "# bot-team v1.9.3\n\n`bot-team v1.9.3` (`#F-1198`) ships three surgical, high-impact improvements atop `v1.9.2` (`e3a8d87..132776b`): a **Unified 4-Bucket `Needs You` / Unread iOS PWA Home Screen Badge (`#F-1195`)**, a **`90.4×` Faster Zero-`innerHTML` Notion Document Editor & Renderer (`#F-1191`)**, and **`1,023×` Faster Cached & Coalesced Git Worktree Status + `0.183 ms` Direct Single-Target `inspect` (`#F-1192`)** — with zero edits to the frozen 20-file Tier-1 `AgentDaemon` closure (`daemonOutdated: false`).\n\n## Highlights\n\n### 1. Unified 4-Bucket `Needs You` / Unread iOS PWA Home Screen Badge (`#F-1195` · `a502eca`)\n- **Zero iOS WebKit Silent-Push Drift**: Switches both outbound Web Push badge payloads (`CoreServer.getDefaultBadgeCount()`) and foreground/wake `navigator.setAppBadge` / `clearAppBadge` sync onto the unified 4-bucket **Needs You / Unread** count across workspaces: (1) active `pendingInput` agents awaiting human Q&A, (2) pending Proactive Coordinator approvals, (3) unread Proactive outbox deliveries, and (4) unread operator-attention Feed & Inbox posts.\n- **Immediate Badge Clear**: Answering a prompt, approving an action, or triaging/reading items clears the Home Screen badge to `0` immediately while keeping the in-app Mobile **Agents** tab running count unchanged.\n\n### 2. `90.4×` Faster Notion Document Editor & Renderer (`#F-1191` · `da6934e`)\n- **Zero Per-Block Store Churn & Guarded DOM Sync**: Hoists ref-stable candidate-gated inline entity resolution out of `NotionBlockRow` (`React.memo`), skips all global store hooks on zero-candidate blocks and plain inline code spans, and guards `useLayoutEffect` DOM writes behind `lastSyncedHtmlRef` + `element.innerHTML !== nextHtml`.\n- **Verified React 19 Benchmark**: Accelerates 60-tick live document rendering from **`265.36 ms -> 2.94 ms` (`90.4×` faster, `-98.89%`)** with **`6,000 -> 0` live `innerHTML` writes**.\n\n### 3. `1,023×` Faster Worktree Status & `0.183 ms` Direct `inspect` (`#F-1192` · `2f96847`)\n- **Stat-Gated Warm Cache & `8 -> 1` Coalescing**: Caches `WorktreeService.status` snapshots gated on `.git/worktrees` and per-worktree `HEAD`/`index` stat signatures while coalescing concurrent cold callers (`234.5 ms -> 0.229 ms`, **`1,023×` faster**) and warming `worktrees-store` smoothly.\n- **Direct Single-Target `inspect`**: Resolves `WorktreeService.inspect` directly against the target worktree in **`0.183 ms`** with **`0` sibling `git status` scans**.\n\n---\n\n## Artifacts & Install\n\n- `bot-team-cli-1.9.3-darwin-arm64.tar.gz` — standalone CLI bundle (`sha256: bc3258618e0823e1677ba7650bd4186ab7ee61425fdbefc5c2bab86d11b21f2d`, `1782920` bytes)\n- `bot-team-app-1.9.3-darwin-arm64.zip` — Electron desktop app (`sha256: 454150d742d92c4a7daed96d50a6abb297fcd626257888a60861edd413539785`, `103851287` bytes)\n- `latest.json` — release manifest (`sourceCommit: 132776bab453`, `sourceDirty: false`)\n- `SHA256SUMS` — SHA-256 checksums\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "artifacts": [
+    {
+      "name": "bot-team-cli-1.9.3-darwin-arm64.tar.gz",
+      "sha256": "bc3258618e0823e1677ba7650bd4186ab7ee61425fdbefc5c2bab86d11b21f2d",
+      "size": 1782920
+    },
+    {
+      "name": "bot-team-app-1.9.3-darwin-arm64.zip",
+      "sha256": "454150d742d92c4a7daed96d50a6abb297fcd626257888a60861edd413539785",
+      "size": 103851287
+    }
+  ]
+}
