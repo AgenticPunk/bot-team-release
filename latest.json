@@ -1,24 +1,24 @@
 {
-  "version": "1.9.4",
-  "tag": "v1.9.4",
+  "version": "1.9.5",
+  "tag": "v1.9.5",
   "repo": "AgenticPunk/bot-team-release",
-  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.9.4",
-  "builtAt": "2026-12-05T15:47:10Z",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.9.5",
+  "builtAt": "2026-12-05T21:17:21Z",
   "platform": "darwin",
   "arch": "arm64",
-  "sourceCommit": "2fa6a0a15692",
+  "sourceCommit": "1c7c6f5b3604",
   "sourceDirty": false,
-  "releaseNotes": "bot-team v1.9.4\n\nBuilt for macOS arm64.\n\nArtifacts:\n- `bot-team-cli-1.9.4-darwin-arm64.tar.gz` — standalone CLI bundle\n- `bot-team-app-1.9.4-darwin-arm64.zip` — Electron desktop app\n- `SHA256SUMS` — checksums\n\nInstall:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "releaseNotes": "# bot-team v1.9.5\n\n`v1.9.5` ships everything that landed after `v1.9.4`, which deliberately excluded the HAL view refactor while it was unverified. That refactor is now independently verified and included, together with the HAL operating loop, the cross-device mutation guard, and the alert-only attention model.\n\n## HAL view, lens and identity\n\n- **HAL session view rebuilt on ThreadView/AgentSheet** with per-thread visibility controls — `BOT-1168`, independently verified by `BOT-1169`.\n- **HAL 9000 gradient-glow lens** plus its animation and geometry passes — `BOT-1176`, `BOT-1192`, `BOT-1195`, `BOT-1196`.\n- **Header container and identity cleanup** so HAL reads as one surface — `BOT-1190`, `BOT-1197`; **Grok Bot alignment** — `BOT-1198`.\n- **Capability-aware context windows** — `BOT-1191`.\n\n## HAL operating loop and cross-device safety\n\n- **Ten-stage operating loop** in the HAL prompt and builtin role, with delegation context packets, the `hal.evidence` RPC and read-only cross-device reads — `BOT-1207`.\n- **Cross-device mutation guard** enforced in `hal.device-rpc`, `hal.exec` and `hal.delegate` — `BOT-1210`.\n- **Orchestrator discipline** folded into the HAL prompt and role — `BOT-1206`; **ask-in-chat law** — `BOT-1185`.\n- **Device-bound leads** — `BOT-1189`.\n\n## Attention, Feeds and agents\n\n- **Alert-only issue attention** from a single alert source, plus needs-you dismissal and badge cleanup — `BOT-1183`, `BOT-1200`, `BOT-1204`, `BOT-1178`, `BOT-1194`.\n- **HAL working status derived from real in-flight activity** — `BOT-1201`.\n- **Feeds primary agent with HAL fallback** — `BOT-1182`.\n- **Harness switching with instant UI** and the **external harness migration** — `BOT-1188`, `BOT-1202`.\n- **Helper daemon auto-start** — `BOT-1187`.\n\n## Workspace and mobile\n\n- **Smart artifact pane routing by pane type and parent-child views**, with split-view chrome removed — `BOT-1180`, `BOT-1193`.\n- **Mobile parity rule** with the mobile feed handler picker and mobile harness switcher — `BOT-1205`.\n\n## Test harness\n\n- **Inbox store suite restored** against the current store exports, so all of its assertions run again — `BOT-425`.\n\n## Gate suite for this cut\n\n`sync-shared --check`, CLI build, `daemon-boundary`, `core-hot-reload`, app `tsc --noEmit` and Electron `tsc`, app build, `lint:comments`, plus `hal-ui`, `hal-work-tracking`, `hal-operating-loop`, `hal-cloud-sync`, `hal-delegate-rpc-guard`, `hal-context-agent-id`, `issue-alert-contract`, `needs-you-dismissals`, `artifact-panel-routing`, `artifact-panel-split-layout` and `inbox-store`.\n\n---\n\n## Artifacts & Install\n\nbot-team v1.9.5\n\nBuilt for macOS arm64.\n\nArtifacts:\n- `bot-team-cli-1.9.5-darwin-arm64.tar.gz` — standalone CLI bundle\n- `bot-team-app-1.9.5-darwin-arm64.zip` — Electron desktop app\n- `SHA256SUMS` — checksums\n\nInstall:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
   "artifacts": [
     {
-      "name": "bot-team-cli-1.9.4-darwin-arm64.tar.gz",
-      "sha256": "b9d24f017e0f80e940493ad0fef7d184ff41e598ae486eab6d100d6e580c4261",
-      "size": 1823036
+      "name": "bot-team-cli-1.9.5-darwin-arm64.tar.gz",
+      "sha256": "29575fb083c8d53f9810f2668ce73314f9ce59c68556d4810dbd7db0ce05ea00",
+      "size": 1846898
     },
     {
-      "name": "bot-team-app-1.9.4-darwin-arm64.zip",
-      "sha256": "42ba5a920486d391145d850df3ea9e2bccdd677a0de4fd2af03ab085debf54d3",
-      "size": 103932138
+      "name": "bot-team-app-1.9.5-darwin-arm64.zip",
+      "sha256": "b54afdf8be9f72f1e6289ccd0ef8a4c9517663618d3dde17448133378ec7b904",
+      "size": 103968616
     }
   ]
 }
