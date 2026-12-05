@@ -1,0 +1,24 @@
+{
+  "version": "1.9.4",
+  "tag": "v1.9.4",
+  "repo": "AgenticPunk/bot-team-release",
+  "releaseUrl": "https://github.com/AgenticPunk/bot-team-release/releases/tag/v1.9.4",
+  "builtAt": "2026-12-05T15:47:10Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceCommit": "2fa6a0a15692",
+  "sourceDirty": false,
+  "releaseNotes": "bot-team v1.9.4\n\nBuilt for macOS arm64.\n\nArtifacts:\n- `bot-team-cli-1.9.4-darwin-arm64.tar.gz` — standalone CLI bundle\n- `bot-team-app-1.9.4-darwin-arm64.zip` — Electron desktop app\n- `SHA256SUMS` — checksums\n\nInstall:\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/AgenticPunk/bot-team-release/main/install.sh | bash\n```",
+  "artifacts": [
+    {
+      "name": "bot-team-cli-1.9.4-darwin-arm64.tar.gz",
+      "sha256": "b9d24f017e0f80e940493ad0fef7d184ff41e598ae486eab6d100d6e580c4261",
+      "size": 1823036
+    },
+    {
+      "name": "bot-team-app-1.9.4-darwin-arm64.zip",
+      "sha256": "42ba5a920486d391145d850df3ea9e2bccdd677a0de4fd2af03ab085debf54d3",
+      "size": 103932138
+    }
+  ]
+}
