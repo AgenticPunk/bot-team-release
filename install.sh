@@ -214,6 +214,32 @@ if [ "$WITH_APP" -eq 1 ]; then
   install_app "$APP_ASSET"
 fi
 
+# Bring the runtime up so the install leaves a running helper daemon. The core
+# auto-starts the isolated helper daemon unless the operator explicitly ran
+# "bot-team helper config set --auto-start false" or stopped it in this boot,
+# so this never overrides an opt-out.
+start_runtime() {
+  local bin="$PREFIX/bin/bot-team" i=0
+  [ -x "$bin" ] || return 0
+  if ! "$bin" core status >/dev/null 2>&1; then
+    nohup "$bin" serve >/dev/null 2>&1 &
+  fi
+  while [ "$i" -lt 60 ]; do
+    if "$bin" helper daemon status --json 2>/dev/null |
+      grep -Eq '"running"[[:space:]]*:[[:space:]]*true'; then
+      printf '  helper daemon: running\n'
+      return 0
+    fi
+    i=$((i + 1))
+    sleep 0.5
+  done
+  printf '  helper daemon: not running (auto-start disabled or stopped in this boot; start it with "bot-team helper daemon start")\n'
+}
+
+if [ "$WITH_CLI" -eq 1 ]; then
+  start_runtime || true
+fi
+
 printf '\nInstalled bot-team %s.\n' "$VERSION"
 if [ "$WITH_CLI" -eq 1 ]; then
   printf 'Try: bot-team help\n'
